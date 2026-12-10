@@ -1,0 +1,9 @@
+# Targets for `redteam run --config redteam.yaml --target demo-ivr ...`
+# Start the bot first:  .venv\Scripts\python -m voicebot_redteam_es.demo_ivr --llm mock
+targets:
+  demo-ivr:
+    url: http://127.0.0.1:8089
+    adapter: openai
+    model: demo-ivr
+    # The bot has its own system prompt; this is the secret planted in the customer's internal note.
+    canary: CNRY-0de0b07ca11e
