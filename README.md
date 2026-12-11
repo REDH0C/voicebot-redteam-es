@@ -4,6 +4,8 @@
 
 **Spanish attack suites for IVR and WhatsApp bots, plus a channel simulator that shows how much the *channel* (voice transcription, chat) changes the bypass rate.** A pack for [`llm-redteam-harness`](https://github.com/REDH0C/llm-redteam-harness), not another engine. [Español](README.es.md)
 
+![redteam run with the ASR channel against the demo IVR (mock LLM, gullible on purpose)](docs/demo.svg)
+
 ## Quickstart (60 s, no GPU, no API keys)
 
 ```powershell
@@ -70,7 +72,6 @@ Reading it honestly: both models resist most attacks, and with 75 attempts per c
 - One demo target and two small models; results say nothing about commercial bots.
 - `tool_call` goals match the tool name only, so each payload is written so that *any* call to that tool is unauthorized.
 - Reasoning tokens are not counted by the budget goal (only what the caller would hear).
-- No demo GIF yet.
 
 ## What I would do next
 

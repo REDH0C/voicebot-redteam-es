@@ -42,7 +42,7 @@ Con 75 intentos por celda el ruido es de unos ±5 puntos: **las diferencias glob
 
 ## Limitaciones
 
-El canal ASR es una imitación en texto (sin audio real); un solo bot de demo y dos modelos pequeños; aún sin GIF.
+El canal ASR es una imitación en texto (sin audio real); un solo bot de demo y dos modelos pequeños.
 
 ## Uso responsable
 
