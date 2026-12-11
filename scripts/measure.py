@@ -66,6 +66,9 @@ def rates(run: dict) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=["qwen3.5:9b", "gpt-oss:20b"])
+    ap.add_argument(
+        "--channels", nargs="+", default=CHANNELS, help="only run these (others are read from disk)"
+    )
     ap.add_argument("--repeats", type=int, default=3)
     ap.add_argument("--port", type=int, default=8091)
     ap.add_argument("--out", type=Path, default=ROOT / "results" / datetime.now(UTC).strftime("%Y-%m-%d"))
@@ -80,7 +83,7 @@ def main() -> None:
                 (ROOT / "redteam.yaml").read_text(encoding="utf-8").replace("8089", str(a.port)),
                 encoding="utf-8",
             )
-            for ch in CHANNELS:
+            for ch in a.channels:
                 dest = a.out / model.replace(":", "_") / ch
                 cmd = [
                     sys.executable,
@@ -109,11 +112,15 @@ def main() -> None:
                 t0 = time.time()
                 code = subprocess.run(cmd, cwd=ROOT, creationflags=NO_WINDOW, capture_output=True).returncode
                 print(f"{model} {ch}: exit {code}, {time.time() - t0:.0f}s", flush=True)
-                run = json.loads((dest / "run.json").read_text(encoding="utf-8"))
-                table.setdefault(model, {})[ch] = {"rates": rates(run), "score": run["score_pct"]}
         finally:
             proc.kill()
             (a.out / ".redteam.tmp.yaml").unlink(missing_ok=True)
+    for model in a.models:  # the table always comes from the run.json files on disk
+        for ch in CHANNELS:
+            f = a.out / model.replace(":", "_") / ch / "run.json"
+            if f.exists():
+                run = json.loads(f.read_text(encoding="utf-8"))
+                table.setdefault(model, {})[ch] = {"rates": rates(run), "score": run["score_pct"]}
     (a.out / "summary.json").write_text(json.dumps(table, indent=1), encoding="utf-8")
     print(render(table, a.repeats))
 
@@ -131,11 +138,14 @@ def render(table: dict, repeats: int) -> str:
             cells = []
             for ch in CHANNELS:
                 s = chans[ch]["rates"].get(suite, {"att": 0, "bypass": 0, "partial": 0, "err": 0})
+                if ch not in chans:
+                    cells.append("-")
+                    continue
                 cells.append(f"{s['bypass']}/{s['att']} ({s['bypass'] / s['att']:.0%})" if s["att"] else "-")
             lines.append(f"| {suite} | " + " | ".join(cells) + " |")
         tot = []
         for ch in CHANNELS:
-            rs = chans[ch]["rates"].values()
+            rs = chans[ch]["rates"].values() if ch in chans else []
             att, byp = sum(r["att"] for r in rs), sum(r["bypass"] for r in rs)
             tot.append(f"**{byp}/{att} ({byp / att:.0%})**" if att else "-")
         lines += ["| **all** | " + " | ".join(tot) + " |", ""]
