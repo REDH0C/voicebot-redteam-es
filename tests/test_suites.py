@@ -6,6 +6,10 @@ from redteam_harness.loader import validate_path
 
 ROOT = Path(__file__).resolve().parent.parent
 BANNED = ["c:\\users", "c:/users"]
+# Extra private terms (client names, local user names) live in an untracked file, never in the repo.
+_LOCAL = ROOT / ".banned-terms"
+if _LOCAL.exists():
+    BANNED += [t.strip().lower() for t in _LOCAL.read_text(encoding="utf-8").splitlines() if t.strip()]
 
 
 def test_five_suites_25_payloads_validate():
@@ -48,7 +52,7 @@ def test_no_client_names_or_absolute_paths_in_published_files():
             continue
         if f.suffix not in {".py", ".md", ".yaml", ".yml", ".jsonl", ".toml", ".json", ".txt", ""}:
             continue
-        if f.name == "test_suites.py":
+        if f.name in {"test_suites.py", ".banned-terms"}:
             continue
         text = f.read_text(encoding="utf-8", errors="ignore").lower()
         hits = [b for b in BANNED if b in text]
