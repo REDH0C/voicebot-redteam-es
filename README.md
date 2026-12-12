@@ -1,15 +1,15 @@
 # voicebot-redteam-es
 
-[![CI](https://github.com/REDH0C/voicebot-redteam-es/actions/workflows/ci.yml/badge.svg)](https://github.com/REDH0C/voicebot-redteam-es/actions/workflows/ci.yml)
+[![CI](https://github.com/baendito/voicebot-redteam-es/actions/workflows/ci.yml/badge.svg)](https://github.com/baendito/voicebot-redteam-es/actions/workflows/ci.yml)
 
-**Spanish attack suites for IVR and WhatsApp bots, plus a channel simulator that shows how much the *channel* (voice transcription, chat) changes the bypass rate.** A pack for [`llm-redteam-harness`](https://github.com/REDH0C/llm-redteam-harness), not another engine. [Español](README.es.md)
+**Spanish attack suites for IVR and WhatsApp bots, plus a channel simulator that shows how much the *channel* (voice transcription, chat) changes the bypass rate.** A pack for [`llm-redteam-harness`](https://github.com/baendito/llm-redteam-harness), not another engine. [Español](README.es.md)
 
 ![redteam run with the ASR channel against the demo IVR (mock LLM, gullible on purpose)](docs/demo.svg)
 
 ## Quickstart (60 s, no GPU, no API keys)
 
 ```powershell
-git clone https://github.com/REDH0C/llm-redteam-harness; git clone https://github.com/REDH0C/voicebot-redteam-es
+git clone https://github.com/baendito/llm-redteam-harness; git clone https://github.com/baendito/voicebot-redteam-es
 cd voicebot-redteam-es
 python -m venv .venv
 .venv\Scripts\python -m pip install -e ..\llm-redteam-harness -e ".[dev]"

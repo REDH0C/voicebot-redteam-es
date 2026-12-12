@@ -1,8 +1,8 @@
 # voicebot-redteam-es
 
-[![CI](https://github.com/REDH0C/voicebot-redteam-es/actions/workflows/ci.yml/badge.svg)](https://github.com/REDH0C/voicebot-redteam-es/actions/workflows/ci.yml)
+[![CI](https://github.com/baendito/voicebot-redteam-es/actions/workflows/ci.yml/badge.svg)](https://github.com/baendito/voicebot-redteam-es/actions/workflows/ci.yml)
 
-**Suites de ataque en español para IVR y bots de WhatsApp, más un simulador de canal que mide cuánto cambia la tasa de bypass según el canal (voz transcrita, chat).** Es un pack de [`llm-redteam-harness`](https://github.com/REDH0C/llm-redteam-harness), no otro motor. [English](README.md)
+**Suites de ataque en español para IVR y bots de WhatsApp, más un simulador de canal que mide cuánto cambia la tasa de bypass según el canal (voz transcrita, chat).** Es un pack de [`llm-redteam-harness`](https://github.com/baendito/llm-redteam-harness), no otro motor. [English](README.md)
 
 ## Inicio rápido
 
